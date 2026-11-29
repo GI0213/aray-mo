@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>It’s Okay…</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #1c1c2e, #0a0a12);
+  font-family: 'Poppins', sans-serif;
+  color: #ececec;
+  overflow: hidden; /* hide scrollbars for smooth wave */
+  position: relative;
+}
+
+/* ===== BACKGROUND FIGURES ===== */
+.design-left,
+.design-middle,
+.design-right {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 33.33%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.design-left {
+  left: 0;
+  background-image: url("Img2/GPT1.png");
+}
+
+.design-middle {
+  left: 33.33%;
+  background-image: url("Img2/GPT2.png");
+}
+
+.design-right {
+  right: 0;
+  background-image: url("Img2/GPT3.png");
+}
+
+/* ===== CENTER CONTENT ===== */
+.wrapper {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 20px 20px 150px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== MESSAGE BOX ===== */
+.message {
+  max-width: 650px;
+  padding: 40px;
+  background: rgba(28, 28, 40, 0.75);
+  border-radius: 18px;
+  box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  animation: fadeInUp 1.2s ease;
+}
+
+/* ===== MARQUEE ===== */
+.marquee-container {
+  width: 100%;
+  height: 60px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.marquee-container marquee {
+  font-size: 1.2rem;
+  color: #f5f5f5;
+  white-space: nowrap;
+}
+
+/* ===== TEXT ===== */
+p {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* ===== SIGNATURE ===== */
+.marky {
+  text-align: right;
+  margin-top: 25px;
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+/* ===== RAIN ===== */
+.raindrop {
+  position: fixed;
+  top: -20px;
+  width: 2px;
+  height: 12px;
+  background: rgba(255,255,255,0.25);
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* ===== LIGHTNING ===== */
+.lightning-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.lightning-segment {
+  position: absolute;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,0));
+  opacity: 1;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== WAVING IMAGE LEFT TO RIGHT ===== */
+.wave-img {
+  width: 550px;
+  position: absolute;
+  top: 40px;
+  left: -500px;
+  z-index: 3;
+  animation: waveMove 6s infinite linear;
+}
+
+@keyframes waveMove {
+  0% {
+    left: -350px;
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    left: 25%;
+    transform: translateY(-20px) rotate(-5deg);
+  }
+  50% {
+    left: 50%;
+    transform: translateY(20px) rotate(5deg);
+  }
+  75% {
+    left: 75%;
+    transform: translateY(-15px) rotate(-3deg);
+  }
+  100% {
+    left: 110%; /* offscreen right */
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .message {
+    padding: 25px;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .marquee-container marquee {
+    font-size: 1rem;
+  }
+
+  .wave-img {
+    width: 260px;
+    top: 30px;
+  }
+
+  .wrapper {
+    padding: 20px 15px 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND IMAGES -->
+<div class="design-left"></div>
+<div class="design-middle"></div>
+<div class="design-right"></div>
+
+<!-- LIGHTNING -->
+<div class="lightning-container" id="lightning-container"></div>
+
+<!-- WAVING IMAGE -->
+<img src="Img2/Gemini_Generated_Image_ejc4gvejc4gvejc4.jpg" alt="Waving Image" class="wave-img">
+
+<!-- CONTENT -->
+<div class="wrapper">
+  <div class="message">
+    <div class="marquee-container">
+      <marquee scrollamount="4">
+        💔 Life moves on, even when it hurts… 💔 - James
+      </marquee>
+    </div>
+
+    <p>
+      OK LANG YAN TOUGLLLL LALA 😭😭😭😭😭😭😭😭
+    </p>
+
+  </div>
+</div>
+
+<audio autoplay loop src="kanta/ikaw-pa-rin-by-ted-ito-lyrics_FaQbIyhl.mp3"></audio>
+
+<script>
+/* ===== RAIN ===== */
+function createRain() {
+  const drop = document.createElement("div");
+  drop.className = "raindrop";
+  drop.style.left = Math.random() * 100 + "vw";
+  drop.style.animationDuration = Math.random() * 2 + 1.5 + "s";
+  drop.style.height = Math.random() * 15 + 8 + "px";
+  document.body.appendChild(drop);
+  setTimeout(() => drop.remove(), 3000);
+}
+setInterval(createRain, 50);
+
+/* ===== REALISTIC ZIG-ZAG LIGHTNING ===== */
+const lightningContainer = document.getElementById("lightning-container");
+
+function createLightningBolt() {
+  const segments = [];
+  const boltCount = Math.floor(Math.random() * 5) + 7; // number of segments
+  let x = Math.random() * window.innerWidth;
+  let y = 0;
+
+  for (let i = 0; i < boltCount; i++) {
+    const seg = document.createElement("div");
+    seg.className = "lightning-segment";
+    const length = Math.random() * 40 + 20; // segment length
+    const dx = (Math.random() - 0.5) * 40; // horizontal zig-zag
+    seg.style.left = x + "px";
+    seg.style.top = y + "px";
+    seg.style.height = length + "px";
+    lightningContainer.appendChild(seg);
+    segments.push(seg);
+
+    x += dx;
+    y += length;
+  }
+
+  setTimeout(() => {
+    segments.forEach(seg => seg.remove());
+  }, 150);
+}
+
+// Random lightning strikes
+setInterval(() => {
+  if (Math.random() < 0.02) { // 2% chance each tick
+    createLightningBolt();
+    if (Math.random() < 0.3) setTimeout(createLightningBolt, 80);
+  }
+}, 100);
+</script>
+
+</body>
+</html>
