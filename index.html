@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Namimiss mo ba?</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* TOP & BOTTOM DESIGN */
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 50px;
+      left: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+      z-index: 1;
+    }
+    body::before { top: 0; }
+    body::after { bottom: 0; transform: rotate(180deg); }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 12px;
+      height: 12px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -6px; left: 0; }
+    .heart::after { left: -6px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      text-align: center;
+      animation: fadeIn 1s ease-out forwards;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      animation: popIn 1s ease-out;
+    }
+
+    .btn-container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: 0 auto;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: absolute;
+    }
+
+    /* BUTTON DECORATION */
+    button::before {
+      content: '';
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; bottom: -5px;
+      border-radius: 35px;
+      border: 2px dashed rgba(255,255,255,0.4);
+      pointer-events: none;
+    }
+
+    .yes-btn {
+      background-color: #f44336;
+      color: white;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: bounceIn 0.6s ease-out;
+      
+    }
+
+    .yes-btn:hover {
+      background-color: #e53935;
+    }
+
+    .no-btn {
+      background-color: #4caf50;
+      color: white;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .no-btn:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); }
+      50% { transform: scale(1.1); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      .btn-container { width: 90%; height: 250px; }
+      button { font-size: 1rem; padding: 12px 25px; }
+    }
+
+    .rainbow-text {
+        font-size: 3rem;
+        font-weight: bold;
+        background: linear-gradient(
+            90deg,
+            red,
+            orange,
+            yellow,
+            green,
+            blue,
+            indigo,
+            violet,
+            red
+        );
+        background-size: 300%;
+
+        /* Standard property first */
+        background-clip: text;
+
+        /* Vendor prefix for Chrome/Safari */
+        -webkit-background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+
+        animation: rainbow 5s linear infinite;
+        margin-bottom: 20px;
+    }
+
+    @keyframes rainbow {
+            0% { background-position: 0%; }
+            100% { background-position: 100%; }
+        }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEARTS SCRIPT -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      const scale = 0.4 + Math.random() * 0.8;
+      heart.style.transform = `scale(${scale}) rotate(45deg)`;
+      heart.style.opacity = Math.random();
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="container">
+    <div class="rainbow-text">
+      <h1>Will you comeback to me?</h1>
+    </div>
+      <div class="btn-container">
+        <button class="yes-btn" id="yesBtn">Yes</button>
+        <button class="no-btn" onclick="goToNo()">No</button>
+      </div>
+  </div>
+
+  <script>
+    function goToNo() {
+      window.location.href = 'YESNO.html';
+    }
+
+    const yesBtn = document.getElementById('yesBtn');
+    const container = document.querySelector('.btn-container');
+
+    // Move Yes button randomly whenever hovered
+    yesBtn.addEventListener('mouseenter', () => {
+      const containerWidth = container.clientWidth;
+      const containerHeight = container.clientHeight;
+      const btnWidth = yesBtn.offsetWidth;
+      const btnHeight = yesBtn.offsetHeight;
+
+      const maxX = containerWidth - btnWidth;
+      const maxY = containerHeight - btnHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      yesBtn.style.left = `${randomX}px`;
+      yesBtn.style.top = `${randomY}px`;
+    });
+
+    // Optional: also move when clicked
+    yesBtn.addEventListener('click', () => {
+      const containerWidth = container.clientWidth;
+      const containerHeight = container.clientHeight;
+      const btnWidth = yesBtn.offsetWidth;
+      const btnHeight = yesBtn.offsetHeight;
+
+      const maxX = containerWidth - btnWidth;
+      const maxY = containerHeight - btnHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      yesBtn.style.left = `${randomX}px`;
+      yesBtn.style.top = `${randomY}px`;
+    });
+  </script>
+
+</body>
+</html>
